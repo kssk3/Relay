@@ -42,3 +42,25 @@ Use the existing issue for a short record of the decision. For a design exercise
 3. Record changed paths, commands, outcomes, limits and the next step in the issue or current brief. After candidate checks pass, obtain independent read-only review for nontrivial code.
 4. Resolve blocking findings and repeat affected checks. Keep the issue open while required learning evidence is missing.
 5. Publish only to the authorized destination and verify remote state. Merge and deployment each require their own authority.
+
+## Share ownership
+
+Linear tracks delivery of Relay. A public GitHub report is input for triage. Relay Todos and Issues are product concepts. None of these creates an entry in another system automatically.
+
+1. Search the Relay team for the same outcome. Reuse the existing issue or prepare the [issue template](ISSUE_TEMPLATE.md). Agents may draft, compare and summarize. Create or update only within authorized scope after checking the target team and duplicates. Keep drafts local when access is missing.
+2. Agree on one owner, a learning partner and the learning mode. The owner drives the change. The partner proposes a failure case and explains the decision back. Rotate on the next outcome. Resolve disputed scope, permissions, priorities and product decisions together.
+3. Use an issue-specific branch from the agreed base for shared changes. Identify shared contracts before concurrent work. Coordinate edits to the same files. Check affected producers and consumers together.
+4. The owner updates affected documents with the change. The partner checks examples against the diff and records any disagreement. This learning exercise does not replace required independent code review.
+5. Before switching owners, leave the revision, verified result, remaining uncertainty and next action in the issue or a draft. Keep progress out of static guides. Do not close work on the strength of a proposed check.
+
+### Documentation impact
+
+| Change | Update when the decision or behavior changes |
+|---|---|
+| Product purpose or observable user journey | GOAL and matching English and Korean README examples, marking planned behavior |
+| Domain rule or learning exercise | FOUNDATION and affected tests when implemented |
+| Setup, commands or prerequisites | CONTRIBUTING and affected configuration |
+| Agent behavior or delivery process | AGENTS for shared instructions, WORKFLOW for procedure |
+| Milestone scope or module boundaries | ROADMAP and affected contracts |
+
+Check links and examples before handoff. If no document changes, record why in the issue or change summary. Keep personal study notes optional. When a consequential decision spans issues, preserve the context, alternatives, consequences and evidence in a versioned decision record linked from the relevant guide.

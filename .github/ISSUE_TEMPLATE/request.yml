@@ -1,0 +1,27 @@
+name: Improvement request
+description: Suggest a better workflow or documentation change for Relay.
+title: "[Request] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public feedback about Relay. Do not submit internal work requests, real contracts, private links or personal data here.
+  - type: textarea
+    id: situation
+    attributes:
+      label: Who is trying to do what?
+      description: Describe one example and where the current process breaks down.
+      placeholder: A designer needs a banner reference but should not see campaign pricing.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would a good result look like?
+      description: An answer, a review or a delivered change may each be enough.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Public example or workaround
+      description: What have you tried or seen elsewhere? What should stay private?

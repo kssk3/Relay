@@ -49,22 +49,24 @@ The server commits the Issue but the response is lost. The same authorized revie
 
 Compare both responses against history B. Describe the next action the client would take in each case and how it could discover I1. Then change one condition. What if the reviewer lost access before retrying?
 
-Use the [decision record](WORKFLOW.md#capture-the-decision-in-the-issue) in REL-1. Leave the response policy open until the learner chooses. Later, verify concurrent requests with PostgreSQL. An in-memory example alone cannot prove that guarantee.
+Use the [decision record](WORKFLOW.md#capture-the-decision-in-the-issue) in REL-1. Leave the response policy open until the contributors agree. Later, verify concurrent requests with PostgreSQL. An in-memory example alone cannot prove that guarantee.
+
+### Compare team outcomes
+
+Use these as paper exercises for REL-1. They do not require Slack, an AI model or a new module. Separate the original message, the Todo that tracks the request and the optional Issue that tracks execution.
+
+| Request or event | Expected outcome | Partner's variation |
+|---|---|---|
+| Advertising receives a booking inquiry | Answer and resolve the Todo without an Issue. | The destination is unclear. Hold for review without forwarding the brief. |
+| Design approves moving a banner | Keep the reference visible to authorized viewers and track the approved change in a primary Issue. | Engineering is also needed. Explore a linked task while retaining one primary Issue. |
+| A proposal needs feedback | Return feedback or link authorized existing work. | The requester cannot see the linked document. What may the receipt reveal? |
+| Slack redelivers an event | Preserve one Todo for that delivery identity. | Two people use identical text. Keep both requests. |
+| Notification fails after saving | Retry delivery separately from intake. | Delivery succeeds. What would prove that a team accepted responsibility? |
+
+For each case name who can see the source, who may act and what would count as resolution. Compare [Linear Asks](https://linear.app/docs/linear-asks-slack) with the proposed answer-only path. Record one difference and one unresolved question in REL-1.
 
 ## REL-2 · Development environment
 
-Use Node.js 24 and Corepack from the repository root. Install on first setup or when the lockfile changes.
-
-```sh
-corepack pnpm install --frozen-lockfile
-```
-
-For routine checks, run the type checker and tests separately.
-
-```sh
-corepack pnpm typecheck
-corepack pnpm test
-corepack pnpm --filter @relay/todo-core test
-```
+Follow [First checkout](../../CONTRIBUTING.md#first-checkout) for setup and workspace checks. Run the focused test from the root with `corepack pnpm --filter @relay/todo-core test`.
 
 Use `todo/core/src/todo.ts` and `todo/core/src/todo.test.ts` for the first domain exercise.

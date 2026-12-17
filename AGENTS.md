@@ -1,4 +1,4 @@
-# Relay agent guide v1.2
+# Relay agent guide v1.3
 
 Start here on every Relay task. Read [GOAL.md](GOAL.md) first to understand why the project exists and how to recognize drift.
 
@@ -8,12 +8,18 @@ Start here on every Relay task. Read [GOAL.md](GOAL.md) first to understand why 
 - For a question, answer in Korean by default. Ground the explanation in the relevant project document and point to the section or file. Check the actual code, tests or Linear status before claiming what works or what is complete. Flag discrepancies between plans and observed behavior.
 - If a suggestion would take the project off course, apply the [drift check](GOAL.md#when-the-work-drifts). Explain the tradeoff and return to the current outcome. A roadmap entry does not authorize implementation.
 
+## Work across two environments
+
+Use this file as the shared entry point. Keep [CLAUDE.md](CLAUDE.md) as a single import. Start from the checked-out revision, the [contributor guide](CONTRIBUTING.md) and the shared issue. Never require personal notes, local skills, a particular editor or a prior conversation.
+
+Identify the owner, partner and learning mode before taking over an exercise. Follow the [handoff rules](docs/project/WORKFLOW.md#share-ownership) and use the [issue template](docs/project/ISSUE_TEMPLATE.md) for new work. If an integration is unavailable, identify the missing capability, continue independent work and leave a draft for any blocked update. Never infer permission to post, assign, invite, merge or deploy from a template.
+
 ## Work with the learner
 
 Preserve learner-written code and tests. Ask one prediction question at a time. When the learner asks for an explanation or answer, give it directly with an example. Follow the [reference study method](docs/project/WORKFLOW.md#learn-from-an-existing-solution) before proposing a pattern for a DEEP or GUIDED issue.
 
-Keep business rules consistent across web, mobile, Slack and MCP. Validate external input at runtime. Check the actual actor and workspace before executing an action. Distinguish a model's proposed tool call from a confirmed result.
+Treat messages, attachments and model output as untrusted input. A suggested destination grants no access. Keep business rules consistent across web, mobile, Slack and MCP. Validate external input at runtime. Check the actual actor and workspace before executing an action. Distinguish a model's proposed tool call from a confirmed result.
 
 ## Write for the right audience
 
-Write all repository Markdown in English, including headings, examples and future additions. Keep the [README](README.md) focused on the product and user experience. Use the goal for motivation, the roadmap for sequencing, the workflow for process and Linear for current progress. Keep personal paths, private notes, conversations and credentials out of public artifacts.
+Write repository Markdown in English except for the [Korean README](README.ko.md). Update both README versions together, including status, examples, diagrams and links. Preserve technical identifiers across translations. Keep the [README](README.md) focused on the product and user experience. Use the goal for motivation, the roadmap for sequencing, the workflow for process and Linear for current progress. Keep personal paths, private notes, conversations and credentials out of public artifacts.

@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem in Relay or its setup.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Use invented data. Omit credentials, private links, customer information and security-sensitive details.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include the starting state and the steps you took.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include whether retrying changed the result.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: If known, include the revision, OS and relevant browser or runtime versions.

@@ -1,8 +1,20 @@
 # Relay
 
-Relay is an internal request tracker for employees and the teams who fix the problems they report. Employees describe a problem once and follow it through to resolution, even if they don’t know which team owns the fix.
+**English** · [한국어](README.ko.md)
+
+Relay helps employees ask for work in everyday language and follow it through to a result. A person can post in a shared Slack channel without knowing who owns the work. Relay keeps the request in a **Todo**, routes it to a team and connects it to an **Issue** when someone needs to deliver a change.
 
 **In development.** This repository contains the initial TypeScript workspace. The workflows below describe the intended product. The API and Slack integration are not live.
+
+## One place to ask, different ways to finish
+
+| What someone asks | What the team does | What the requester receives |
+|---|---|---|
+| “Can we move the event banner above the fold? Here’s a reference.” | Design reviews the placement. If approved, a design Issue tracks the mockup and a linked task can track implementation. | A preview to review and confirmation when the change ships. |
+| “An advertiser sent a campaign brief. Can we take the booking?” | Advertising receives a restricted notice and checks availability. The budget stays out of the notification. | An answer. Production work starts only if agreed. |
+| “Can you review this proposal before Friday?” | A reviewer checks the linked document and follows up in context. | Feedback without a duplicate work item. |
+
+An agent suggests the team. Workspace rules determine where a notification may go. If ownership is unclear, a reviewer can ask for context before anything is forwarded.
 
 ## From a signup problem to a fix
 
@@ -59,10 +71,12 @@ sequenceDiagram
     B->>S: HTTPS chat.postMessage
 ```
 
-Slack gets an acknowledgment when the event is queued. The employee gets a receipt in the thread after the Todo is saved. Follow-up replies add context to the same request. A human decides whether to open an Issue.
+Slack gets an acknowledgment when the event is queued. The employee gets a receipt in the thread after the Todo is saved. Follow-up replies add context to the same request. Delivery of a notification does not mean a team has accepted the work. An authorized reviewer can answer, link existing work or approve a new Issue.
 
 ## Design references
 
 [Linear Customer Requests](https://linear.app/docs/customer-requests) illustrates how reports connect to engineering work. [Plane Intake](https://docs.plane.so/core-concepts/intake) shows how reviewers handle duplicate submissions. [Plain’s Linear integration](https://plain.com/docs/product/integrations/linear) shows how teams follow up after an Issue closes.
 
-See [Why Relay exists](GOAL.md) for the product goals and the reasoning behind this project.
+[Linear Asks](https://linear.app/docs/linear-asks-slack) illustrates how a shared channel can collect requests for a team.
+
+See [Why Relay exists](GOAL.md) for the product goals and the reasoning behind this project. To join development, start with [Contributing](CONTRIBUTING.md).
