@@ -1,24 +1,44 @@
-# 이슈별 진행 절차
+# Working through a Relay issue
 
-## 시작
+## Choose one outcome
 
-Linear에서 현재 이슈 하나를 선택한다. 팀이 정해지기 전에는 [첫 학습 과제](FOUNDATION.md)를 기준으로 준비한다. 목표, 기준 커밋, 변경 범위, 제외할 작업, 성공과 실패 예시, 학습 방식, 허용된 종료 지점을 확인한다. 최초 준비 단계는 커밋이 없는 빈 저장소에서 시작한다.
+Use the active Linear issue for scope and status. Check the [project goal](../../GOAL.md) and [roadmap](ROADMAP.md). Identify the base commit, affected paths, exclusions, success and failure examples, learning mode and authorized stopping point. During M0, use the [foundation exercises](FOUNDATION.md) for context.
 
-## 학습 방식
+## Decide who does what
 
-| 구분 | 학습자 | 에이전트 |
+| Mode | Learner | Agent |
 |---|---|---|
-| DEEP · 직접 구현 | 결과를 예측하고 핵심 테스트와 코드를 작성한다. 설계 근거를 설명하고 작은 변경을 직접 수행한다. | 원리와 실패 사례를 설명한다. 요청 전에는 과제의 완성 코드를 제공하지 않는다. |
-| GUIDED · 따라 구현 | 기준 예제를 따라 작성한 뒤 유사한 문제를 해결한다. | 파일, 삽입 위치, 준비 코드, 실행 명령과 예상 결과를 제공한다. |
-| FAST · 위임 | 변경 목적과 영향을 확인한다. | 반복 설정과 준비 작업을 수행하고 검증 결과를 보고한다. |
+| DEEP | Predict a result, write the key tests and implementation, justify a tradeoff and make a small independent change. | Explain the principle and a failure case. Use a separate example. Leave the target solution to the learner unless explicitly requested. |
+| GUIDED | Follow a working example, then solve a variation. | Give prerequisites, file and insertion point, a complete reference example, commands and expected results. |
+| FAST | Confirm the purpose and impact. | Handle repetitive setup and fixtures, check the result and report evidence. |
 
-타입 모델링, 라우팅, 캐시, SQL, 인증과 인가, 키 관리는 직접 다룬다. 위임한 작업도 권한이나 데이터 정합성에 영향을 주면 범위를 다시 판단한다.
+Treat type modeling, routing, caching, SQL, authentication, authorization and key management as hands-on topics. Reconsider delegated work if it affects permissions or data integrity.
 
-## 구현과 확인
+## Learn from an existing solution
 
-1. 동작 변경은 실패하는 테스트를 먼저 작성하고 예상한 이유로 실패했는지 확인한다.
-2. 최소 구현으로 통과시킨 뒤 구조를 개선하고 영향을 받는 호출부까지 확인한다.
-3. 문서 변경은 내용과 링크를 확인한다. 동시성 보장은 실제 DB에서 검증한다.
-4. 변경 경로, 실행 명령, 결과, 한계와 다음 단계를 현재 이슈에 남긴다. 복잡한 코드 변경은 검사 통과 후 별도의 읽기 전용 검토를 거친다.
-5. 차단된 문제를 해결하고 필요한 검증을 반복한다. 기능 동작과 학습자의 재설명 여부를 각각 기록한다.
-6. 허용된 범위에서만 게시하고 원격 상태를 확인한다. 병합과 배포는 각각 권한을 확인한다.
+For DEEP and GUIDED issues, start with the decision that is hard to make. Look for relevant prior projects and Obsidian insights when available. Choose a product workflow, primary article, source file or regression test that exposes the same problem. Keep research proportional to the decision.
+
+1. Observe a concrete input and outcome. Look for the constraint in documentation, tests or the author's explanation.
+2. Separate observed behavior, stated intent, your interpretation and what Relay has reproduced. Mark unknown intent explicitly.
+3. Predict what would break if the design were removed. Reproduce the smallest useful case or follow a reference implementation in a separate example.
+4. Adapt the idea to Relay. Compare it with a simpler alternative using the same input and acceptance criteria. Record what was adopted, changed or rejected and why.
+5. Have the learner explain the failure condition and solve a variation. A passing test and an independent explanation are separate evidence.
+
+For example, distinguish a repeated delivery of one message from two employees describing the same symptom. Test the two inputs before choosing a deduplication key.
+
+### Capture the decision in the issue
+
+Use the existing issue for a short record of the decision. For a design exercise, a worked example can show the reasoning. Reserve claims about runtime behavior for executed checks.
+
+- **Reference** — Link to the relevant behavior or code. Identify the author's stated reason if available.
+- **Prediction** — Describe one input that would expose a difference between the alternatives.
+- **Choice** — Explain the constraint in Relay, the alternative rejected and the cost of the choice.
+- **Evidence** — Distinguish the predicted outcome from the observed result. Identify what still needs a test.
+
+## Implement and verify
+
+1. For behavior changes, write a failing test and confirm the intended failure. Make the smallest change that passes, then refactor and check affected callers.
+2. Check documentation content and links for documentation edits. Test concurrency claims against a real database.
+3. Record changed paths, commands, outcomes, limits and the next step in the issue or current brief. After candidate checks pass, obtain independent read-only review for nontrivial code.
+4. Resolve blocking findings and repeat affected checks. Keep the issue open while required learning evidence is missing.
+5. Publish only to the authorized destination and verify remote state. Merge and deployment each require their own authority.

@@ -1,11 +1,19 @@
-# Relay 작업 지침 v1.1
+# Relay agent guide v1.2
 
-목표는 한 요청이 사용자 입력에서 데이터 저장까지 이동하는 과정을 TypeScript로 구현하고 설명하는 것이다.
+Start here on every Relay task. Read [GOAL.md](GOAL.md) first to understand why the project exists and how to recognize drift.
 
-작업 전에 [진행 절차](docs/project/WORKFLOW.md)와 [로드맵](docs/project/ROADMAP.md)을 읽고 현재 이슈의 학습 방식과 범위를 확인한다. 개발 절차는 진행 문서에서 관리한다.
+## Find the right context
 
-- README.md에는 제품의 목적과 사용 사례를 영어로 소개한다. 사용자가 읽는 나머지 Markdown 문서는 한국어로 작성한다.
-- 계획을 세울 때 관련 Obsidian 인사이트와 프로젝트 경험을 찾아 적용 조건을 확인한다. 개인 경로와 대화 원문은 공개 자료에서 제외한다.
-- 학습자가 작성한 코드와 테스트를 보존한다. 예측 질문은 하나씩 제시하고 답을 요청하면 이유와 예시를 설명한다.
-- 웹, 앱, Slack, MCP가 같은 업무 규칙을 사용하도록 한다. 외부 입력을 실행 시 검증하고 실제 사용자와 조직 기준으로 권한을 확인한다.
-- 향후 기능은 현재 이슈의 구현 범위에 포함하지 않는다. AI가 제안한 동작과 실제 실행 결과를 구분한다.
+- For planning or implementation, read the [workflow](docs/project/WORKFLOW.md) for delivery rules and the [roadmap](docs/project/ROADMAP.md) for scope. Check the current Linear issue and its learning mode. Use the [foundation exercises](docs/project/FOUNDATION.md) for M0.
+- For a question, answer in Korean by default. Ground the explanation in the relevant project document and point to the section or file. Check the actual code, tests or Linear status before claiming what works or what is complete. Flag discrepancies between plans and observed behavior.
+- If a suggestion would take the project off course, apply the [drift check](GOAL.md#when-the-work-drifts). Explain the tradeoff and return to the current outcome. A roadmap entry does not authorize implementation.
+
+## Work with the learner
+
+Preserve learner-written code and tests. Ask one prediction question at a time. When the learner asks for an explanation or answer, give it directly with an example. Follow the [reference study method](docs/project/WORKFLOW.md#learn-from-an-existing-solution) before proposing a pattern for a DEEP or GUIDED issue.
+
+Keep business rules consistent across web, mobile, Slack and MCP. Validate external input at runtime. Check the actual actor and workspace before executing an action. Distinguish a model's proposed tool call from a confirmed result.
+
+## Write for the right audience
+
+Write all repository Markdown in English, including headings, examples and future additions. Keep the [README](README.md) focused on the product and user experience. Use the goal for motivation, the roadmap for sequencing, the workflow for process and Linear for current progress. Keep personal paths, private notes, conversations and credentials out of public artifacts.

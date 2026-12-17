@@ -1,42 +1,70 @@
-# 첫 학습 과제 · Todo와 Issue의 관계
+# M0 exercises · From a report to an Issue
 
-아래 번호는 계획용이다. 실제 Linear 식별자는 등록 시 정해진다.
+Use the [project goal](../../GOAL.md) to assess the decisions below. The [workflow](WORKFLOW.md) explains the learning modes. Linear owns progress.
 
-| 번호 | 학습 방식 | 과제 | 완료 근거 |
+| Issue | Mode | Exercise | Evidence |
 |---|---|---|---|
-| 001 | DEEP | 요청자와 담당자의 책임 정의 | 아래 사례를 설명하고 재시도 응답을 결정한다. |
-| 002 | FAST | TypeScript 환경 준비 | 잘못된 타입을 거부하고 예제 테스트가 실행된다. |
-| 003 | DEEP | 엄격한 타입 검사 실험 | 누락과 명시적인 undefined를 구별한다. |
-| 004 | DEEP | 식별자 구분 | TodoId와 IssueId를 바꾸면 컴파일에 실패한다. |
-| 005 | DEEP | 상태별 타입 설계 | 전환된 Todo에 Issue ID가 빠지면 실패한다. |
-| 006 | DEEP | 상태 전이 규칙 검증 | 제출을 허용하고 초안의 직접 전환을 거부한다. |
+| REL-1 | DEEP | Define requester and reviewer responsibilities | Explain the cases below and choose a retry response. |
+| REL-2 | FAST | Prepare TypeScript tooling | Reject an invalid assignment and run the setup test. |
+| REL-3 | DEEP | Explore strict type checking | Distinguish an omitted property from explicit undefined. |
+| REL-4 | DEEP | Separate identifiers | Show that swapping TodoId and IssueId fails type checking. |
+| REL-5 | DEEP | Model required data by state | Reject a converted Todo missing its Issue ID. |
+| REL-6 | DEEP | Test state transitions | Allow submission and reject direct conversion of a private draft. |
 
-## 001 · 이메일 입력 오류 제보
+## REL-1 · A signup email that cannot be edited
 
-직원이 회원가입 중 이메일을 수정할 수 없다고 적는다. 개인 초안을 제출하면 해당 팀의 검토자가 요청을 확인하고 대표 Issue를 만들 수 있다. 개발자는 제보 없이도 독립적인 Issue를 만들 수 있다.
+An employee submits a private draft to a team. An authorized reviewer can create a primary Issue. Developers may also open Issues independently of a report.
 
-| 상황 | 제안하는 기대 결과 |
+### Observe before deciding
+
+- [Linear Customer Requests](https://linear.app/docs/customer-requests) connects reports to product work. What should remain separate when two people report the same symptom?
+- [Plane Intake](https://docs.plane.so/core-concepts/intake) gives reviewers several ways to handle submissions. Which decisions require reviewer permissions?
+- [Plain's Linear integration](https://plain.com/docs/product/integrations/linear) prompts follow-up after completion or cancellation. What can the requester still need?
+
+Treat linking multiple reports to one Issue and tracking individual confirmations as design options. These examples do not settle Relay's policy.
+
+### Compare two histories
+
+Both histories use the same sentence, “I cannot edit my signup email.” Work through one history at a time.
+
+| History | First action | Second action |
+|---|---|---|
+| A · Separate reports | Alex submits Todo T1. | Sam independently submits Todo T2. |
+| B · Lost response | A reviewer converts T1. The database commits Issue I1, but the response never arrives. | The same reviewer retries the conversion of T1. |
+
+Before reading the checks, predict which identifiers should survive each history. Explain what would go wrong if the system used the sentence alone to identify a retry.
+
+### Proposed examples
+
+| Input | Expected observation |
 |---|---|
-| 두 직원이 같은 문장을 제출한다 | 별도 제보 두 건으로 기록한다. |
-| 같은 Todo를 두 번 전환한다 | 대표 Issue는 한 건만 남는다. |
-| 다른 조직의 검토자가 접근한다 | 전환을 거부하고 연결된 기록을 노출하지 않는다. |
-| 전환 중 저장이 실패한다 | 일부 연결이나 성공 알림이 남지 않는다. |
+| Two employees submit identical wording | Preserve two distinct reports. |
+| A reviewer retries the same conversion | At most one primary Issue exists. |
+| A reviewer from another workspace tries to convert | Deny the action without disclosing the linked record. |
+| Storage fails before commit | Leave no partial link or success notification. |
 
-### 첫 번째 판단
+### Decide how the API should respond
 
-서버가 Issue를 저장했지만 응답이 유실됐다. 원래 검토자가 같은 권한으로 다시 전환을 요청했다. 기존 Issue를 반환할까, 충돌을 알릴까?
+The server commits the Issue but the response is lost. The same authorized reviewer retries. Should the API return the existing Issue or report a conflict?
 
-클라이언트가 첫 요청의 성공 여부를 어떻게 알 수 있는지 설명하고 선택을 기록한다. 메모리 실습 뒤에는 실제 PostgreSQL에서 동시 요청을 별도로 검증한다.
+Compare both responses against history B. Describe the next action the client would take in each case and how it could discover I1. Then change one condition. What if the reviewer lost access before retrying?
 
-## 002 · 개발 환경
+Use the [decision record](WORKFLOW.md#capture-the-decision-in-the-issue) in REL-1. Leave the response policy open until the learner chooses. Later, verify concurrent requests with PostgreSQL. An in-memory example alone cannot prove that guarantee.
 
-Node.js 24와 Corepack을 사용한다. 첫 설치와 잠금 파일 변경 시에만 설치 명령을 실행한다. 평소에는 저장소 루트에서 검사와 테스트만 실행한다.
+## REL-2 · Development environment
+
+Use Node.js 24 and Corepack from the repository root. Install on first setup or when the lockfile changes.
 
 ```sh
 corepack pnpm install --frozen-lockfile
+```
+
+For routine checks, run the type checker and tests separately.
+
+```sh
 corepack pnpm typecheck
 corepack pnpm test
 corepack pnpm --filter @relay/todo-core test
 ```
 
-타입 검사와 테스트는 별개다. 첫 실습 파일은 todo/core/src/todo.ts에, 검증 사례는 todo/core/src/todo.test.ts에 작성한다.
+Use `todo/core/src/todo.ts` and `todo/core/src/todo.test.ts` for the first domain exercise.

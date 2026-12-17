@@ -1,14 +1,25 @@
 # Relay
 
-Relay connects an employee’s request to the engineering work that resolves it. Employees describe a problem once, track progress on the original **Todo**, and confirm whether the fix worked. The team manages implementation in a linked **Issue**.
+Relay is an internal request tracker for employees and the teams who fix the problems they report. Employees describe a problem once and follow it through to resolution, even if they don’t know which team owns the fix.
+
+**In development.** This repository contains the initial TypeScript workspace. The workflows below describe the intended product. The API and Slack integration are not live.
+
+## From a signup problem to a fix
 
 > I typed the wrong email during signup. When I go back, I can’t edit the field.
 
-A personal Todo starts as a private note. The employee chooses what to submit. A reviewer can ask which browser they used before opening an Issue.
+Alex writes a private **Todo** and chooses what to share with the team. A reviewer asks which browser Alex used. The team tracks the fix in an **Issue**, while Alex follows the original request and can tell the team if the problem persists.
 
-**Early development** · These diagrams describe the intended experience. The endpoints and integrations are not live.
+### Two reports or one retry?
 
-## A submitted Todo gets one primary Issue
+| What happens | What Relay should preserve |
+| --- | --- |
+| Sam independently reports the same signup problem. | Two Todos. Alex and Sam each need a way to follow up without seeing each other’s private notes. |
+| The reviewer opens an Issue for Alex’s Todo, loses the response and retries. | One primary Issue for that Todo, even if the server receives the action twice. |
+
+The distinction matters after the fix ships. If signup works for Alex but still fails for Sam, the team needs to know whose problem remains unresolved.
+
+## How a reviewer opens an Issue
 
 ```mermaid
 sequenceDiagram
@@ -49,3 +60,9 @@ sequenceDiagram
 ```
 
 Slack gets an acknowledgment when the event is queued. The employee gets a receipt in the thread after the Todo is saved. Follow-up replies add context to the same request. A human decides whether to open an Issue.
+
+## Design references
+
+[Linear Customer Requests](https://linear.app/docs/customer-requests) illustrates how reports connect to engineering work. [Plane Intake](https://docs.plane.so/core-concepts/intake) shows how reviewers handle duplicate submissions. [Plain’s Linear integration](https://plain.com/docs/product/integrations/linear) shows how teams follow up after an Issue closes.
+
+See [Why Relay exists](GOAL.md) for the product goals and the reasoning behind this project.

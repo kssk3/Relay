@@ -1,40 +1,38 @@
-# Relay 개발과 학습 계획
+# Relay roadmap
 
-첫 제품의 목표는 요청자가 제출한 Todo를 담당자가 Issue로 전환하고 요청자가 진행 상황을 확인하는 것이다. [첫 학습 과제](FOUNDATION.md)에서 두 기록의 관계를 먼저 정한다.
+The [project goal](../../GOAL.md) explains why Relay exists. Start with the [foundation exercises](FOUNDATION.md). Use Linear for live progress.
 
-| 단계 | 결과 | 확인할 사례 |
+## Delivery sequence
+
+| Phase | Outcome | Evidence to collect |
 |---|---|---|
-| 0 | TypeScript 업무 모델 | 유효하지 않은 상태와 중복 요청을 구별한다. |
-| 1 | 개인 Todo 웹 서비스 | 다른 사용자의 초안 접근을 거부한다. URL, 조회 캐시, HTTP 미들웨어, SQL을 따라간다. |
-| 2 | 업무 접수와 Issue 전환 | 검토, 전환, 진행 조회를 연결한다. 동시 요청에도 대표 Issue가 한 건인지 PostgreSQL에서 확인한다. |
-| 3 | 운영 안정성 | Nginx 요청 전달, 세션 보호, 조직 격리, 실행 계획과 복구를 검증한다. |
-| 4 | AI Hub | 모르는 정보는 미확인으로 남긴다. AI 장애에도 직접 접수할 수 있어야 한다. |
-| 5 | Slack과 MCP | 멘션 한 번으로 Todo를 생성한다. REST와 MCP가 같은 권한 정책을 따르는지 비교한다. |
-| 6 | 모바일 | 공통 API 계약을 활용하고 기기별 세션 동작을 확인한다. |
-| 7 | E2EE와 포트폴리오 | 키 분실과 기기 추가를 검토한다. 재현한 결과만 익명 예제로 공개한다. |
+| 0 | TypeScript domain model | Distinguish invalid states, separate reports and retries. Replace a storage adapter without changing the use case. |
+| 1 | Personal Todo on the web | Save and reload a Todo. Deny access to someone else's draft. Trace URL state, query cache, HTTP middleware and SQL. |
+| 2 | Request to Issue | Submit, review, convert and track progress. Verify one primary Issue under concurrent conversion in PostgreSQL. |
+| 3 | Operations | Check Nginx forwarding, session protection, tenant isolation, query plans and recovery. |
+| 4 | AI Hub | Preserve unknown facts as unknown. Keep manual intake working during model outages. |
+| 5 | Slack and MCP | Create a Todo from one mention. Compare direct REST and MCP calls under the same permissions. |
+| 6 | Mobile | Reuse API contracts and check device-specific sessions. |
+| 7 | Private data and portfolio | Examine key loss and device enrollment. Publish sanitized examples supported by reproducible evidence. |
 
-## 기술 선택
+The Relay MVP project covers phases 0–2. M0 covers type modeling and M1 covers modular architecture. M2 delivers the personal Todo. M3 connects requests to Issues and M4 verifies the user journey and data isolation.
 
-웹은 React, Vite, TanStack Router와 TanStack Query를 사용한다. 서버는 Fastify와 PostgreSQL을 우선 검토한다.
+## Architecture decisions
 
-## 모듈과 의존성
+Use React, Vite, TanStack Router and TanStack Query for the web. Evaluate Fastify and PostgreSQL for the server. Introduce runtime dependencies when the active slice needs them.
 
-DDD의 업무 경계에 따라 최상위 폴더를 나누고 각 업무의 코어와 어댑터를 독립 pnpm 패키지로 관리한다. 웹과 서버는 필요할 때 저장소 루트에 둔다.
+Organize top-level directories by business capability. Within each, give the core and its adapters separate pnpm packages. Add web and server as sibling directories at the repository root when needed.
 
-| 패키지 | 책임 | 의존성 방향 |
+| Package | Responsibility | Dependency direction |
 |---|---|---|
-| @relay/todo-core | 업무 규칙, 유스케이스, 입출력 포트 | 외부 런타임 의존성 없음 |
-| @relay/todo-http | HTTP 요청 검증과 입력 포트 호출 | 코어의 공개 계약 참조 |
-| @relay/todo-postgres | 저장소 출력 포트 구현 | 코어의 공개 계약 참조 |
+| @relay/todo-core | Domain rules, use cases and ports | No external runtime dependencies |
+| @relay/todo-http | Validate HTTP input and call inbound ports | Public core contracts |
+| @relay/todo-postgres | Implement persistence ports | Public core contracts |
 
-현재 어댑터는 패키지 선언만 있다. 모듈 내부 파일로 직접 접근하지 않는다. 서버 시작점에서 구현체를 조립한다. 요청과 구현 업무의 전환은 공개 포트를 통해 조정하고 실제 DB에서 원자성을 검증한다.
+At bootstrap the adapters contain package declarations only. Use public contracts across modules. Wire implementations at server startup. Coordinate conversion through ports and verify atomicity in the database.
 
-## Linear 운영
+## Integration boundaries
 
-Relay MVP에서 M0는 타입 표현, M1은 저장소 교체, M2는 개인 Todo, M3는 요청 전환, M4는 사용자 흐름과 격리 검증을 다룬다. 전체 계획의 0단계는 M0와 M1, 2단계는 M3와 M4에 해당한다. 실제 진행 상태는 Linear에서 관리한다.
+Start with explicit Slack mentions. Verify the source and actor, then persist intake before reporting success. Distinguish repeated events from similar reports. Attach thread replies to the original Todo. Retry failed notifications independently. Restrict MCP tools to the actor's permissions and leave Issue approval to a human.
 
-## Slack 접수 원칙
-
-명시적 멘션부터 시작한다. 메시지 출처와 요청자를 확인하고 접수 기록이 저장된 뒤 성공을 알린다. 같은 이벤트의 재전송과 서로 다른 직원의 유사한 제보를 구분한다. 후속 답변은 원래 Todo에 연결하고 회신 실패 시 알림만 재시도한다. MCP 도구는 요청자의 권한 안에서 실행하고 Issue 전환은 사람이 결정한다.
-
-처음부터 민감한 데이터를 구분한다. E2EE 본문은 서버 AI 처리에서 제외한다. Relay에서 암호화해도 Slack에 남은 원문까지 보호되지는 않는다.
+Classify sensitive information from the start. Keep end-to-end encrypted content out of server-side AI processing. Encryption in Relay cannot protect the original Slack message retroactively.
