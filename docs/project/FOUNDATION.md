@@ -13,7 +13,7 @@ Use the [project goal](../../GOAL.md) to assess the decisions below. The [workfl
 
 ## REL-1 · A signup email that cannot be edited
 
-An employee submits a private draft to a team. An authorized reviewer can create a primary Issue. Developers may also open Issues independently of a report.
+An employee chooses which fields of a private draft to submit to a team. An authorized reviewer can create a primary Issue. Developers may also open Issues independently of a report.
 
 ### Observe before deciding
 
@@ -64,6 +64,12 @@ Use these as paper exercises for REL-1. They do not require Slack, an AI model o
 | Notification fails after saving | Retry delivery separately from intake. | Delivery succeeds. What would prove that a team accepted responsibility? |
 
 For each case name who can see the source, who may act and what would count as resolution. Compare [Linear Asks](https://linear.app/docs/linear-asks-slack) with the proposed answer-only path. Record one difference and one unresolved question in REL-1.
+
+### Extend the case after REL-1
+
+Use the [capture reference](../reference/capture.md) to try a second context without expanding the live issue. A personal agent saves a map idea while desktop is closed. Desktop later shows that item and a separate photo reminder. Only the map title goes to the team. Another person requests directions in Slack.
+
+The owner traces identity across synchronization. The partner retries after a lost response. The validator checks that neither the private dinner note nor the photo reminder reaches the team. Compare one shared delivery Issue with two separate reports. Record a proposed rule and what would falsify it.
 
 ## REL-2 · Development environment
 

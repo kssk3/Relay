@@ -2,9 +2,25 @@
 
 **English** · [한국어](README.ko.md)
 
-Relay helps employees ask for work in everyday language and follow it through to a result. A person can post in a shared Slack channel without knowing who owns the work. Relay keeps the request in a **Todo**, routes it to a team and connects it to an **Issue** when someone needs to deliver a change.
+Relay is a desktop-first workspace for personal ideas and team requests. Capture a thought with a shortcut, dictate it to a connected personal agent on the move, or start a request in team chat. A **Todo** keeps the note or request. An **Issue** tracks work the team decides to deliver.
 
-**In development.** This repository contains the initial TypeScript workspace. The workflows below describe the intended product. The API and Slack integration are not live.
+**Development status** · The repository contains a TypeScript workspace and a setup test. The journeys and protocol examples below are product targets. The desktop app, sync, API, AI, Slack and MCP integrations are still planned.
+
+**Joining the project?** Start with [Contributing](CONTRIBUTING.md) and the [documentation index](docs/index.md). Give your agent this line from the repository root.
+
+```text
+Read AGENTS.md and docs/how-to/agent-onboarding.md. Run the read-only onboarding in Korean.
+```
+
+## From a personal idea to a team outcome
+
+1. **Capture** · Use a desktop shortcut to note a photo sorting task. At an exhibition, tell a connected personal agent, “Save an idea in Relay to mark the north entrance on the map.”
+2. **Sync** · The agent saves a private Todo over remote MCP. The next time the desktop opens, both items appear in the personal inbox.
+3. **Share selectively** · Send just the map idea's title to the exhibition team. A dinner note and the photo task stay private.
+4. **Coordinate** · A colleague requests directions from Exit 2 in Slack. AI drafts the team template and suggests an owner. After access checks and notification, a reviewer decides whether to link both requests to one map Issue.
+5. **Follow up** · After design and engineering deliver the map, the requester can check it in the original conversation. An inquiry may end with a reply alone.
+
+Explore the [three-person AX learning goals](GOAL.md) and [delivery sequence](docs/project/ROADMAP.md). Linear tracks work on Relay. The Todos and Issues above belong to Relay itself.
 
 ## One place to ask, different ways to finish
 
@@ -52,6 +68,8 @@ sequenceDiagram
 If the response gets lost, the reviewer can retry without creating a second primary Issue.
 
 ## A Slack mention creates a Todo
+
+This example routes through MCP. A Slack adapter could also call the same use case directly.
 
 ```mermaid
 sequenceDiagram
