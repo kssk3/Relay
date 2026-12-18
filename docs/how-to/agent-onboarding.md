@@ -26,4 +26,4 @@ git ls-files
 
 ## Compare across machines
 
-Compare the three reports against the same commit. Look for agreement on behavior and stopping points. At bootstrap, a setup test is the only executable example. If reports disagree, compare the cited source before changing a rule. A local tool or personal note cannot silently become a project prerequisite.
+Compare the three reports against the same commit. Look for agreement on behavior and stopping points. Distinguish product tests from [workflow checks](issue-first.md). Explain the author checkpoint without composing a sample reflection. If reports disagree, compare the cited source before changing a rule. A local tool or personal note cannot silently become a project prerequisite.

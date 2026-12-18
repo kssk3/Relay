@@ -9,6 +9,9 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 - Base revision, affected paths and dependencies
 - Out of scope and authorized stopping point
 
+- Branch from dev / linked PR when available
+- Documentation impact / security and privacy boundaries
+
 ## Acceptance examples
 
 - [ ] Given … when … then … (observable success)

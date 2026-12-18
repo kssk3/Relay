@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+branch=$(git symbolic-ref --quiet --short HEAD || true)
+node --input-type=module - "$branch" "$1" <<'JS'
+import { readFileSync } from 'node:fs'
+import { checkMessage } from './scripts/issue-gate.mjs'
+try {
+  checkMessage(process.argv[2], readFileSync(process.argv[3], 'utf8'))
+} catch (error) {
+  console.error(error.message)
+  process.exitCode = 1
+}
+JS

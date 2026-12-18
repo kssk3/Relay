@@ -5,7 +5,9 @@
   "packageManager": "pnpm@10.20.0",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "hooks:install": "node scripts/install-hooks.mjs",
+    "test:policy": "node --test scripts/test-issue-gate.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

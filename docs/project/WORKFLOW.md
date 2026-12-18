@@ -4,6 +4,12 @@
 
 Use the active Linear issue for scope and status. Check the [project goal](../../GOAL.md) and [roadmap](ROADMAP.md). Identify the base commit, affected paths, exclusions, success and failure examples, learning mode and authorized stopping point. During M0, use the [foundation exercises](FOUNDATION.md) for context.
 
+## Require a linked change
+
+Follow the [start record and PR procedure](../how-to/issue-first.md). Confirm a real Relay MVP issue before any shared implementation, tooling, policy or independent documentation change. Resume an existing outcome when possible. Without verified scope, limit work to discussion, research and drafts. Start from dev on an issue branch. Include affected docs and review repairs in the same outcome.
+
+Before opening a PR, require the human author’s own three to five Korean lines in the [PR template](../../.github/pull_request_template.md). Agents must pause for missing writing. Review the actual decision, scope, evidence, document impact and remaining risk. Follow required checks, human approval and verified integration before closing.
+
 ## Decide who does what
 
 | Mode | Learner | Agent |
