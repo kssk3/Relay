@@ -14,6 +14,8 @@ Compare the three reports at the same revision. Follow the [documentation index]
 
 ## First checkout
 
+Before committing, follow the [Gitleaks setup and recovery guide](docs/how-to/scan-secrets.md).
+
 Ask the project owner for GitHub access to this repository and access to the Relay team and Relay MVP project in Linear. Verify that you can read REL-1. Missing Linear access does not block the local exercise. Do not create a substitute issue in another team.
 
 Use Git, Node.js 24 and Corepack. Run the following in a terminal. If Corepack is missing, follow the [Corepack installation instructions](https://github.com/nodejs/corepack#installation). The packageManager field pins pnpm. The first install may need network access.

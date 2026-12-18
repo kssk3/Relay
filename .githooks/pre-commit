@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+# Empty commits carry no staged content.
+if git diff --cached --quiet --no-ext-diff; then exit 0; fi
+exec sh "$(dirname "$0")/../scripts/scan-secrets.sh" staged
