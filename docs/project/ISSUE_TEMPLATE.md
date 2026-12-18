@@ -5,7 +5,7 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 ## Outcome
 
 - Who needs what result, and why?
-- Owner / learning partner / mode (DEEP, GUIDED or FAST)
+- Issue owner / learning partner / product validator / mode (DEEP, GUIDED or FAST)
 - Base revision, affected paths and dependencies
 - Out of scope and authorized stopping point
 
@@ -28,5 +28,12 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 - Revision and changed paths
 - Commands and observed results, or a worked example for a design decision
 - Documentation updated, or reason no change is needed
-- Partner feedback and required review status
+- Partner counterexample, validator observation and required review status
 - Unverified behavior, blocker and next action
+
+## Individual AX evidence
+
+Each contributor can copy this line into the issue or keep a private record. Use synthetic data for public examples.
+
+- My role and original task → what I tried manually → what the agent did → my decision and peer feedback → test or observation → remaining limitation
+- For a claimed improvement, include the baseline, comparison method, units and result. Otherwise label it unmeasured.

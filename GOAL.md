@@ -1,6 +1,12 @@
 # Why Relay exists
 
-Help employees bring a request to the right team and follow it to an answer or a delivered change. Two contributors are building Relay together to learn TypeScript deeply enough to design, explain and change the system independently.
+Capture an idea wherever it occurs. Let its author decide what becomes team work, then follow it to an answer or a delivered change. The first client is a desktop app. A compatible personal agent should be able to capture a Todo while that app is closed.
+
+## Why three contributors?
+
+We bring different professional experience and basic technical skills. We practice AI transformation (AX) by bringing real workflow problems to the group, doing a task manually, using an agent for repeatable steps and checking what changed. Everyone designs, implements and validates across rotating roles. We learn Linear together. TypeScript is our common language for tracing decisions across boundaries.
+
+Each contributor should leave with an individual portfolio case. Preserve a sanitized baseline, the decision you owned, the agent's contribution, a peer challenge, a failure or tradeoff and reproducible evidence. Report measured results only. A portfolio can explain an unsuccessful experiment.
 
 ## The problem that started it
 
@@ -18,7 +24,7 @@ Our own collaboration is a source of examples. When a handoff fails, record the 
 
 ## Why build it ourselves?
 
-One small product lets each contributor follow the same decision through a TypeScript type, a browser route, an HTTP request, a permission check and a SQL transaction. A lost response after a successful write makes each layer's guarantees tangible.
+One small product lets each contributor follow the same decision through a TypeScript type, desktop input, a route, an HTTP request, a permission check and a SQL transaction. A lost response after a successful write makes each layer's guarantees tangible.
 
 Study products and open-source implementations to discover problems early. Spend the saved time understanding design choices, reproducing failures and testing a simpler alternative. Agents can accelerate setup. Each contributor owns the critical decisions and must be able to change the solution without relying on a generated answer.
 
@@ -26,7 +32,8 @@ A useful internal tool and a portfolio of reproducible engineering decisions are
 
 ## What counts as progress?
 
-- **Product** — One employee submits a Todo, an authorized reviewer links it to an Issue, and the employee can check progress without seeing another person's private report.
+- **Personal capture** — Save locally, reopen the app and find the Todo. Later, capture remotely with the desktop closed and see one synchronized item on return.
+- **Team work** — One employee submits a Todo, an authorized reviewer links it to an Issue, and the employee can check progress without seeing another person's private report.
 - **Reliability** — Retrying a conversion after a lost response creates no second primary Issue. Two people reporting the same symptom still have two reports.
 - **Learning** — Each contributor can trace that request, explain where a guarantee is enforced, reproduce a failure and adapt the implementation when a requirement changes.
 - **Collaboration** — A partner can resume from the repository and the shared issue, explain the decision and test a variation without private chat history.
@@ -39,6 +46,6 @@ Before expanding an issue, answer three questions.
 2. **Timing** — Which example in the active issue needs it now?
 3. **Evidence** — What could the requester do or the learner explain after the change that they cannot today?
 
-If the connection is weak, name the detour in one sentence and return to the smallest unfinished example in the current issue. If the proposed change genuinely changes the goal, surface the tradeoff for both contributors to resolve. Keep the original motivation intact when updating this document.
+If the connection is weak, name the detour in one sentence and return to the smallest unfinished example in the current issue. If the proposed change genuinely changes the goal, surface the tradeoff for the team to resolve. Keep the original motivation intact when updating this document.
 
 For example, a retry experiment helps explain the first conversion rule. Building a Slack bot to run that experiment adds a new channel before the rule is clear. Keep the bot on the [roadmap](docs/project/ROADMAP.md) and test the rule with two calls first.

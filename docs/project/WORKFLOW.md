@@ -48,12 +48,18 @@ Use the existing issue for a short record of the decision. For a design exercise
 Linear tracks delivery of Relay. A public GitHub report is input for triage. Relay Todos and Issues are product concepts. None of these creates an entry in another system automatically.
 
 1. Search the Relay team for the same outcome. Reuse the existing issue or prepare the [issue template](ISSUE_TEMPLATE.md). Agents may draft, compare and summarize. Create or update only within authorized scope after checking the target team and duplicates. Keep drafts local when access is missing.
-2. Agree on one owner, a learning partner and the learning mode. The owner drives the change. The partner proposes a failure case and explains the decision back. Rotate on the next outcome. Resolve disputed scope, permissions, priorities and product decisions together.
+2. Agree on an issue owner, learning partner, product validator and learning mode. The owner drives the change. The partner proposes a failure case and explains the decision back. The validator checks the original work scenario, visibility and acceptance criteria. Rotate all three roles on the next outcome. Resolve disputed scope, permissions, priorities and product decisions together.
 3. Use an issue-specific branch from the agreed base for shared changes. Identify shared contracts before concurrent work. Coordinate edits to the same files. Check affected producers and consumers together.
-4. The owner updates affected documents with the change. The partner checks examples against the diff and records any disagreement. This learning exercise does not replace required independent code review.
+4. The owner updates affected documents with the change. The partner checks examples against the diff. The validator records any gap between the expected and observed user outcome. This learning exercise does not replace required independent code review.
 5. Before switching owners, leave the revision, verified result, remaining uncertainty and next action in the issue or a draft. Keep progress out of static guides. Do not close work on the strength of a proposed check.
 
+### Learn the workflow before automating it
+
+Try each unfamiliar Linear action together on authorized work. Let agents draft repetitive steps after the team can explain the result. Keep product scope, priorities, sharing, security and final acceptance with people. Record one sanitized before/after example per contributor in the [issue template](ISSUE_TEMPLATE.md). Separate actual measurements from hypotheses and keep private reflections out of public artifacts.
+
 ### Documentation impact
+
+Choose the reader's purpose using the [Diátaxis index](../index.md). Update the affected page in the same change. Link to the owning page instead of copying its instructions. One change rarely needs all four kinds of documentation.
 
 | Change | Update when the decision or behavior changes |
 |---|---|
