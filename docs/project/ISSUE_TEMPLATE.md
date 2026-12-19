@@ -12,6 +12,13 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 - Branch from dev / linked PR when available
 - Documentation impact / security and privacy boundaries
 
+### Optional weekly experiment
+
+Use these prompts for a [pilot](WORKFLOW.md#proposed-two-week-team-pilot) or an uncertain product decision. Omit them for routine work.
+
+- This week we expect … because … . We will check by … . What result would change our minds?
+- If time runs short, what can wait while preserving the acceptance examples?
+
 ## Acceptance examples
 
 - [ ] Given … when … then … (observable success)
@@ -36,6 +43,7 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 - Documentation updated, or reason no change is needed
 - Partner counterexample, validator observation and required review status
 - Unverified behavior, blocker and next action
+- For an experiment, compare the prediction with the observed result. What surprised us, and what should the next owner keep, change or stop?
 
 ## Individual AX evidence
 

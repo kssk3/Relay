@@ -19,6 +19,19 @@ These are proposed delivery boundaries. M0 and M1 retain the existing type model
 
 Phases 1–3 build toward personal capture anywhere. Team delivery follows that milestone. Test security and collect individual AX evidence throughout. A browser client, native mobile app and custom personal assistant are outside the first MVP. The [capture reference](../reference/capture.md) describes targets rather than shipped interfaces.
 
+## Agree on the next product outcome
+
+The first desktop release is the starting point. The team still needs to reconcile two uses of “MVP” before changing the sequence. The [two-week pilot](WORKFLOW.md#proposed-two-week-team-pilot) can test how we work together while that choice remains open.
+
+| Candidate after local capture | One outcome to measure | Scope tradeoff |
+|---|---|---|
+| Personal capture first, as proposed above | Count how many remote capture attempts leave exactly one Todo after retry and desktop restart, out of all scenarios tried. | Account access and sync come first. Team submission waits. |
+| Team requests first, as described in the original Linear MVP brief | Count how many requesters can submit selected fields and find the answer or linked Issue status without help, out of all participants. Use a separate authorized reviewer. | Defer remote MCP and revisit the order of phases 2–4. Keep identity and access checks for shared work. |
+
+For either choice, agree on the user, task, target date, success threshold and first feature to drop if time runs short. For the first desktop release, for example, defer visual polish before cutting local recovery. Preserve privacy, access checks, retry guarantees and hands-on learning wherever applicable.
+
+Record the agreed scope and tradeoff once, link the decision here and reconcile the corresponding Linear milestone before starting changed work. Keep dates and measured results in Linear. Selecting a pilot does not select an MVP.
+
 ## Architecture direction
 
 Keep a TypeScript modular monolith with domain ports and replaceable adapters. Compare Electron and Tauri before selecting a desktop runtime. Check supported operating systems, shortcut handling, process isolation and packaging. Evaluate React, Vite, TanStack Router and TanStack Query for the renderer, and Fastify and PostgreSQL for the server. Introduce dependencies only when the current outcome requires them.
