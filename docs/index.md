@@ -13,6 +13,8 @@ We use [Diátaxis](https://diataxis.fr/) to organize knowledge by what the reade
 | Reference — check a rule | [Capture and sharing rules](reference/capture.md) | Terms, visibility, outcomes and open contracts |
 | Explanation — understand why | [Why capture and execution are separate](explanation/capture-and-execution.md) | Reasons behind the boundary and its costs |
 
+For a change, use the [issue-first guide](how-to/issue-first.md) for the shared start record, commit hook, PR requirements and handoff.
+
 ## Project coordination
 
 - [Roadmap](project/ROADMAP.md) owns sequence, architecture direction and unresolved technology choices. Check Linear for live status.
