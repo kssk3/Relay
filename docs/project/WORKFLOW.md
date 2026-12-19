@@ -32,6 +32,16 @@ For DEEP and GUIDED issues, start with the decision that is hard to make. Look f
 
 For example, distinguish a repeated delivery of one message from two employees describing the same symptom. Test the two inputs before choosing a deduplication key.
 
+### Guide an issue exercise
+
+Start with the issue's learning goal and one observable outcome. Ask what the learner already knows about the difficult step. In FAST mode, confirm purpose and impact, report the check and stop. For GUIDED and DEEP, use the reference above and work through one decision at a time.
+
+1. **Predict.** Show a concrete input and the relevant code or rule. Ask what will happen and wait. Let each contributor predict independently before sharing anyone else's answer.
+2. **Follow the answer.** Identify what the evidence supports and what remains uncertain. If the prediction differs from the code, trace the actual inputs and return value together. If a prerequisite is missing, explain it with a worked example. If the learner asks for the answer, give it directly.
+3. **Change one condition.** Keep the other inputs fixed. Ask for the new outcome, then explore the cost or failure introduced by the learner's choice. For example, keep a valid branch and PR title but omit the issue ID from one commit. Which check sees that message? If the learner expects CI to catch it, compare the [hook](../../.githooks/commit-msg) with the arguments passed by [checkPR](../../scripts/issue-gate.mjs).
+4. **Test a hypothesis.** Choose the smallest observation that could disprove the explanation. If a second error appears after a fix, check whether the first failure previously prevented that step from running. Compare before and after with the same input when authorized. Label a code trace, a proposed experiment and an executed result separately.
+5. **Reflect and stop.** Ask what changed from the original prediction and which evidence changed it. In GUIDED, finish when the learner explains the failure and handles a variation independently. In DEEP, also check the learner's own test, implementation, tradeoff and small independent change. If evidence is missing, name the next unverified step and pause. Keep private reflections out of shared records.
+
 ### Capture the decision in the issue
 
 Use the existing issue for a short record of the decision. For a design exercise, a worked example can show the reasoning. Reserve claims about runtime behavior for executed checks.

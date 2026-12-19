@@ -21,9 +21,12 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 ## Learning and decision
 
 - Reference and observed behavior (DEEP or GUIDED)
-- Prediction and smallest counterexample
+- For FAST, record the purpose and impact. For GUIDED or DEEP, use the [exercise](WORKFLOW.md#guide-an-issue-exercise) prompts below.
+  - Initial prediction and the one condition the partner changed
+  - Failure hypothesis and the smallest observation that could disprove it
+  - Observed result, source or command, and what changed in the owner's explanation
+  - What the learner did independently and what still needs a test
 - Choice, rejected alternative and cost, or decision still needed
-- Owner's explanation and partner's variation
 - Agent assistance allowed for this exercise
 
 ## Evidence and handoff
