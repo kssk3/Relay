@@ -2,9 +2,9 @@
 
 Capture an idea wherever it occurs. Let its author decide what becomes team work, then follow it to an answer or a delivered change. The first client is a desktop app. A compatible personal agent should be able to capture a Todo while that app is closed.
 
-## Why three contributors?
+## Why learn as a team?
 
-We bring different professional experience and basic technical skills. We practice AI transformation (AX) by bringing real workflow problems to the group, doing a task manually, using an agent for repeatable steps and checking what changed. Everyone designs, implements and validates across rotating roles. We learn Linear together. TypeScript is our common language for tracing decisions across boundaries.
+We bring different professional experience and basic technical skills. We practice AI transformation (AX) by bringing real workflow problems to the group, doing a task manually, using an agent for repeatable steps and checking what changed. Each of us develops depth in one area and learns to trace, test and change work in the others. Everyone designs, implements and validates across rotating roles. We learn Linear together. TypeScript is our common language for tracing decisions across boundaries.
 
 Each contributor should leave with an individual portfolio case. Preserve a sanitized baseline, the decision you owned, the agent's contribution, a peer challenge, a failure or tradeoff and reproducible evidence. Report measured results only. A portfolio can explain an unsuccessful experiment.
 

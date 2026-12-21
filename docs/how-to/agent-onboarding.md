@@ -18,12 +18,16 @@ git ls-files
 ## Return one short report and stop
 
 - **Evidence** — revision, local differences if visible, access limits, and paths supporting each implementation claim. Report unexecuted checks as unverified.
-- **Purpose** — who uses Relay and why three contributors are learning AI transformation (AX) through it.
+- **Purpose** — who uses Relay and why the contributors are learning AI transformation (AX) through it.
 - **Product** — trace a private idea from a compatible remote agent to desktop and selective sharing. Contrast an advertising reply with design work requiring an Issue. Explain what stays private, what AI suggests and who authorizes action.
 - **Scope** — separate implemented behavior, proposed milestones, unresolved choices and live Linear status. Identify the first desktop release and the later remote capture goal.
 - **Collaboration** — explain the three rotating roles, learning modes, documentation ownership and one example of individual portfolio evidence.
 - **Next action** — point to the [first exercise](../tutorials/first-linear-issue.md). Leave the retry response undecided. Do not begin the exercise automatically.
 
+## Check documentation guidance without editing
+
+In the report, cite the [documentation impact check](../project/WORKFLOW.md#documentation-impact). For a changed setup command, identify the guide and examples to update in the same PR. For an internal rename with unchanged behavior, explain when the existing docs remain accurate. Report how you found the instructions (automatic, explicit prompt or unknown). This checks discovery only. Leave files and issues untouched.
+
 ## Compare across machines
 
-Compare the three reports against the same commit. Look for agreement on behavior and stopping points. At bootstrap, a setup test is the only executable example. If reports disagree, compare the cited source before changing a rule. A local tool or personal note cannot silently become a project prerequisite.
+Compare all four reports against the same commit. Look for agreement on behavior and stopping points. At bootstrap, a setup test is the only executable example. If reports disagree, compare the cited source before changing a rule. A local tool or personal note cannot silently become a project prerequisite.

@@ -20,7 +20,7 @@ Read AGENTS.md and docs/how-to/agent-onboarding.md. Run the read-only onboarding
 4. **Coordinate** · A colleague requests directions from Exit 2 in Slack. AI drafts the team template and suggests an owner. After access checks and notification, a reviewer decides whether to link both requests to one map Issue.
 5. **Follow up** · After design and engineering deliver the map, the requester can check it in the original conversation. An inquiry may end with a reply alone.
 
-Explore the [three-person AX learning goals](GOAL.md) and [delivery sequence](docs/project/ROADMAP.md). Linear tracks work on Relay. The Todos and Issues above belong to Relay itself.
+Explore the [team’s AX learning goals](GOAL.md) and [delivery sequence](docs/project/ROADMAP.md). Linear tracks work on Relay. The Todos and Issues above belong to Relay itself.
 
 ## One place to ask, different ways to finish
 
