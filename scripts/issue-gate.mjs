@@ -16,7 +16,11 @@ export function checkPR(pr) {
   const id = checkMessage(pr.head.ref, pr.title)
   const hints = readFileSync(new URL('../.github/pull_request_template.md', import.meta.url), 'utf8')
     .replaceAll('<!--','').replaceAll('-->','').split('\n').map(line => line.trim())
-  const fields = (pr.body ?? '').replaceAll('\r','').replace(/<!--[\s\S]*?-->/g,'').split(/^## /m)
+  const text = (pr.body ?? '').replaceAll('\r','').replace(/<!--[\s\S]*?(-->|$)/g, (_, end) => {
+    if (!end) throw Error('Unclosed HTML comment in PR body.')
+    return ''
+  })
+  const fields = text.split(/^## /m)
   const headings = ['Linear 이슈','작성자 기록','검증','문서 영향','남은 위험']
   if (fields.length !== headings.length + 1 || fields.shift().trim()) throw Error('Use the Relay PR template.')
   for (const [i, heading] of headings.entries()) {

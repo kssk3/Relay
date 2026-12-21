@@ -26,6 +26,18 @@ test('PR requires an exact issue and completed template', () => {
     assert.throws(()=>checkPR({...pr,body:bad}))
   }
 })
+test('PR rejects unclosed comments before counting required fields', () => {
+  const check = text => checkPR({...pr, body:text})
+  const hint = '<!-- 안내\n두 번째 줄 -->\n'
+  assert.equal(check(body.replace(reflection, hint + reflection)), 'REL-7')
+  for (const invalid of [
+    body.replace(reflection, '<!--' + reflection),
+    body.replace('Node tests passed', hint + '<!-- Node tests passed'),
+    body + '\n<!--'
+  ]) {
+    assert.throws(() => check(invalid), /Unclosed HTML comment/)
+  }
+})
 test('Linear must confirm the same issue in Relay MVP', async () => {
   const issue = {identifier:'REL-7',team:{key:'REL'},project:{id:'project'}}
   const response = data => async () => Response.json(data)
