@@ -45,7 +45,7 @@ Use the existing issue for a short record of the decision. For a design exercise
 
 ## Share ownership
 
-Linear tracks delivery of Relay. A public GitHub report is input for triage. Relay Todos and Issues are product concepts. None of these creates an entry in another system automatically.
+Linear tracks delivery of Relay. A public GitHub report is input for triage. When issue sync is enabled, a GitHub issue and a Linear issue may already represent the same work. Check linked records in both tools before creating a new issue. Keep shared text safe for the public repository. In-product Relay Todos and Issues are separate from these development records.
 
 1. Search the Relay team for the same outcome. Reuse the existing issue or prepare the [issue template](ISSUE_TEMPLATE.md). Agents may draft, compare and summarize. Create or update only within authorized scope after checking the target team and duplicates. Keep drafts local when access is missing.
 2. Name one issue owner (DRI), a learning partner, a product validator and the learning mode. The DRI designs the change, writes success and failure tests for behavior changes, checks the result and [updates affected guidance](#documentation-impact). The partner challenges one assumption and explains the decision back. The validator tries the original user scenario, including visibility and denial. Rotate these responsibilities across outcomes. Everyone implements. No dedicated QA or fourth sign-off is required.
