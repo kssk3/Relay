@@ -4,12 +4,6 @@
 
 Use the active Linear issue for scope and status. Check the [project goal](../../GOAL.md) and [roadmap](ROADMAP.md). Identify the base commit, affected paths, exclusions, success and failure examples, learning mode and authorized stopping point. During M0, use the [foundation exercises](FOUNDATION.md) for context.
 
-## Require a linked change
-
-Follow the [start record and PR procedure](../how-to/issue-first.md). Confirm a real Relay MVP issue before any shared implementation, tooling, policy or independent documentation change. Resume an existing outcome when possible. Without verified scope, limit work to discussion, research and drafts. Start from dev on an issue branch. Include affected docs and review repairs in the same outcome.
-
-Before opening a PR, require the human author’s own three to five Korean lines in the [PR template](../../.github/pull_request_template.md). Agents must pause for missing writing. Review the actual decision, scope, evidence, document impact and remaining risk. Follow required checks, human approval and verified integration before closing.
-
 ## Decide who does what
 
 | Mode | Learner | Agent |
@@ -31,16 +25,6 @@ For DEEP and GUIDED issues, start with the decision that is hard to make. Look f
 5. Have the learner explain the failure condition and solve a variation. A passing test and an independent explanation are separate evidence.
 
 For example, distinguish a repeated delivery of one message from two employees describing the same symptom. Test the two inputs before choosing a deduplication key.
-
-### Guide an issue exercise
-
-Start with the issue's learning goal and one observable outcome. Ask what the learner already knows about the difficult step. In FAST mode, confirm purpose and impact, report the check and stop. For GUIDED and DEEP, use the reference above and work through one decision at a time.
-
-1. **Predict.** Show a concrete input and the relevant code or rule. Ask what will happen and wait. Let each contributor predict independently before sharing anyone else's answer.
-2. **Follow the answer.** Identify what the evidence supports and what remains uncertain. If the prediction differs from the code, trace the actual inputs and return value together. If a prerequisite is missing, explain it with a worked example. If the learner asks for the answer, give it directly.
-3. **Change one condition.** Keep the other inputs fixed. Ask for the new outcome, then explore the cost or failure introduced by the learner's choice. For example, keep a valid branch and PR title but omit the issue ID from one commit. Which check sees that message? If the learner expects CI to catch it, compare the [hook](../../.githooks/commit-msg) with the arguments passed by [checkPR](../../scripts/issue-gate.mjs).
-4. **Test a hypothesis.** Choose the smallest observation that could disprove the explanation. If a second error appears after a fix, check whether the first failure previously prevented that step from running. Compare before and after with the same input when authorized. Label a code trace, a proposed experiment and an executed result separately.
-5. **Reflect and stop.** Ask what changed from the original prediction and which evidence changed it. In GUIDED, finish when the learner explains the failure and handles a variation independently. In DEEP, also check the learner's own test, implementation, tradeoff and small independent change. If evidence is missing, name the next unverified step and pause. Keep private reflections out of shared records.
 
 ### Capture the decision in the issue
 
@@ -68,33 +52,6 @@ Linear tracks delivery of Relay. A public GitHub report is input for triage. Rel
 3. Use an issue-specific branch from the agreed base for shared changes. Identify shared contracts before concurrent work. Coordinate edits to the same files. Check affected producers and consumers together.
 4. The owner updates affected documents with the change. The partner checks examples against the diff. The validator records any gap between the expected and observed user outcome. This learning exercise does not replace required independent code review.
 5. Before switching owners, leave the revision, verified result, remaining uncertainty and next action in the issue or a draft. Keep progress out of static guides. Do not close work on the strength of a proposed check.
-
-### Proposed two-week team pilot
-
-**For team discussion.** The pilot starts only if all three contributors agree. Until then, the existing workflow applies. Agree on availability, the first outcome and who will coordinate the two weeks. No permanent lead or ownership assignment follows from this proposal.
-
-Can we make handoffs easier without spending more time in meetings? Before starting, pick one recent handoff and note what a teammate needed to ask before resuming. If there is no example, use week one as the baseline.
-
-#### Who decides?
-
-| Question | Proposed way to reach a decision |
-|---|---|
-| What should we demonstrate next? | One contributor gathers options and constraints while continuing to rotate through issue roles. All three agree on the [milestone outcome](ROADMAP.md#agree-on-the-next-product-outcome), capacity and scope. |
-| How should we implement an agreed behavior? | The issue owner asks for a counterexample, chooses a reversible approach within scope and records the tradeoff. The validator checks the user's result. |
-| Does a choice affect shared contracts, permissions, product behavior, priorities or another person's workload? | The owner explains the options and who is affected. Resolve it together. If unresolved, record the open question and continue only independent work. |
-
-#### Try one outcome each week
-
-1. **Plan together (25 minutes).** Pick one result a teammate can demonstrate, one failure case and the three roles. Reuse the [issue template](ISSUE_TEMPLATE.md). During the week, share progress, next action and blockers asynchronously using sanitized examples.
-2. **Demonstrate (30 minutes).** The owner shows the result, the partner tries a variation and the validator describes any gap. A design walkthrough can demonstrate understanding. Claim working software only with an executed check.
-3. **Reflect (20 minutes).** Rotate the facilitator. Record one failed prediction, what it taught us and one thing to change in the same issue. Leave enough context for the next owner to resume without private chat.
-
-| Week | Example for the three contributors | Evidence to bring back |
-|---|---|---|
-| 1 | In [REL-1](../tutorials/first-linear-issue.md), predict independently what happens after a lost response and when two employees report the same symptom. | Compare the three predictions. Record the decision or open question and a counterexample. Keep retry behavior open until agreed. |
-| 2 | Rotate roles for the next outcome. Choose one [M0 exercise](FOUNDATION.md) from REL-3 through REL-6 that fits the available time. | The new owner resumes from the issue and repository. Show an expected failure and let a teammate explain what changes under a different input. |
-
-Use the second reflection to **keep, change or stop** the pilot. Compare missing handoff details and actual meeting time against the baseline and the proposed 75 minutes per week. Ask each contributor what they could explain or change independently. Record any unmeasured effect as unknown. Keep only practices the team agrees helped. The pilot does not change learning modes, review requirements or publication authority.
 
 ### Learn the workflow before automating it
 

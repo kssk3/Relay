@@ -31,10 +31,6 @@ corepack pnpm test
 
 Expect pnpm 10.20.0, a successful type check and a passing test suite. At bootstrap the test covers a missing array element. No database, Slack credentials, AI subscription or personal knowledge base is required.
 
-## Before your first change
-
-Follow the [issue and hook setup](docs/how-to/issue-first.md). Confirm the Linear issue before implementation. Run `corepack pnpm hooks:install` in each trusted clone. Supply your own three to five Korean lines before asking any agent to publish a PR.
-
 ## First team exercise
 
 Use the [Linear walkthrough](docs/tutorials/first-linear-issue.md) with [REL-1](https://linear.app/mercuryk/issue/REL-1). Predict independently before comparing. Capture one decision and one counterexample per role. Rotate roles on the next outcome.
