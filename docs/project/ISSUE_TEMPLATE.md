@@ -9,6 +9,13 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 - Base revision, affected paths and dependencies
 - Out of scope and authorized stopping point
 
+### Optional weekly experiment
+
+Use these prompts for a [pilot](WORKFLOW.md#proposed-two-week-team-pilot) or an uncertain product decision. Omit them for routine work.
+
+- This week we expect … because … . We will check by … . What result would change our minds?
+- If time runs short, what can wait while preserving the acceptance examples?
+
 ## Acceptance examples
 
 - [ ] Given … when … then … (observable success)
@@ -27,9 +34,11 @@ Use this for work on Relay in Linear. Search existing issues first. Name the obs
 
 - Revision and changed paths
 - Commands and observed results, or a worked example for a design decision
-- Documentation updated, or reason no change is needed
+- [Documentation impact](WORKFLOW.md#documentation-impact) — pages updated in this change and checks run, or the unchanged contract and why the current guidance still holds
+- For a transfer, name the outgoing and accepting owners, the result reproduced and the next check. Until accepted, the current owner remains responsible.
 - Partner counterexample, validator observation and required review status
 - Unverified behavior, blocker and next action
+- For an experiment, compare the prediction with the observed result. For a Friday comparison, capture both approaches, results against the same cases, limitations and the decision or open question.
 
 ## Individual AX evidence
 

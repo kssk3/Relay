@@ -20,7 +20,7 @@ AGENTS.md와 docs/how-to/agent-onboarding.md를 읽고, 읽기 전용 온보딩�
 4. **협업** · 동료가 Slack에서 2번 출구부터의 경로도 요청합니다. AI가 팀 양식에 맞춰 정리하고 담당 팀을 추천합니다. 권한을 확인한 뒤 알림을 보내고, 담당자가 두 요청을 하나의 지도 개편 Issue에 연결할지 결정합니다.
 5. **회신** · 디자인과 개발이 끝나면 원래 대화에서 지도를 확인할 수 있습니다. 문의라면 답변만으로 끝날 수도 있습니다.
 
-[세 사람의 AX 학습 목표](GOAL.md)와 [구현 순서](docs/project/ROADMAP.md)를 확인할 수 있습니다. Relay를 만드는 작업은 Linear에서 관리하고, 위 예시의 Todo와 Issue는 Relay 안의 개념입니다.
+[팀의 AX 학습 목표](GOAL.md)와 [구현 순서](docs/project/ROADMAP.md)를 확인할 수 있습니다. Relay를 만드는 작업은 Linear에서 관리하고, 위 예시의 Todo와 Issue는 Relay 안의 개념입니다.
 
 ## 한 곳에서 요청하고, 업무에 맞게 마무리하기
 

@@ -8,7 +8,7 @@ We use [Diátaxis](https://diataxis.fr/) to organize knowledge by what the reade
 
 | Need | Start here | What you leave with |
 |---|---|---|
-| Tutorial — learn by doing | [Walk through a first Linear issue](tutorials/first-linear-issue.md) | Three independent predictions and a decision draft |
+| Tutorial — learn by doing | [Walk through a first Linear issue](tutorials/first-linear-issue.md) | Four independent predictions and a decision draft |
 | How-to — complete a task | [Onboard a fresh agent](how-to/agent-onboarding.md) | A comparable, read-only report |
 | Reference — check a rule | [Capture and sharing rules](reference/capture.md) | Terms, visibility, outcomes and open contracts |
 | Explanation — understand why | [Why capture and execution are separate](explanation/capture-and-execution.md) | Reasons behind the boundary and its costs |
