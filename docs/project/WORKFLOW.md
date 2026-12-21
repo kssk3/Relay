@@ -45,13 +45,33 @@ Use the existing issue for a short record of the decision. For a design exercise
 
 ## Share ownership
 
-Linear tracks delivery of Relay. A public GitHub report is input for triage. Relay Todos and Issues are product concepts. None of these creates an entry in another system automatically.
+Linear tracks delivery of Relay. A public GitHub report is input for triage. When issue sync is enabled, a GitHub issue and a Linear issue may already represent the same work. Check linked records in both tools before creating a new issue. Keep shared text safe for the public repository. In-product Relay Todos and Issues are separate from these development records.
 
 1. Search the Relay team for the same outcome. Reuse the existing issue or prepare the [issue template](ISSUE_TEMPLATE.md). Agents may draft, compare and summarize. Create or update only within authorized scope after checking the target team and duplicates. Keep drafts local when access is missing.
-2. Agree on an issue owner, learning partner, product validator and learning mode. The owner drives the change. The partner proposes a failure case and explains the decision back. The validator checks the original work scenario, visibility and acceptance criteria. Rotate all three roles on the next outcome. Resolve disputed scope, permissions, priorities and product decisions together.
-3. Use an issue-specific branch from the agreed base for shared changes. Identify shared contracts before concurrent work. Coordinate edits to the same files. Check affected producers and consumers together.
-4. The owner updates affected documents with the change. The partner checks examples against the diff. The validator records any gap between the expected and observed user outcome. This learning exercise does not replace required independent code review.
-5. Before switching owners, leave the revision, verified result, remaining uncertainty and next action in the issue or a draft. Keep progress out of static guides. Do not close work on the strength of a proposed check.
+2. Name one issue owner (DRI), a learning partner, a product validator and the learning mode. The DRI designs the change, writes success and failure tests for behavior changes, checks the result and [updates affected guidance](#documentation-impact). The partner challenges one assumption and explains the decision back. The validator tries the original user scenario, including visibility and denial. Rotate these responsibilities across outcomes. Everyone implements. No dedicated QA or fourth sign-off is required.
+3. Use an issue-specific branch from the agreed base. Agree on shared contracts before working in parallel. Coordinate edits to the same files. Check affected producers and consumers together. The DRI can choose a reversible implementation within scope. Resolve changes to shared contracts, product behavior, permissions, priorities and others' workload together. Continue independent work while a decision is open.
+4. The partner checks examples against the diff. The validator records any gap between expected and observed behavior. Neither activity replaces the owner's tests or required independent review.
+5. Before a handoff, record the revision, attempted approaches, verified result, remaining uncertainty and next check in the issue or draft. The incoming contributor reproduces the result, explains the failure condition and tries a variation. Reuse existing tests and add regression coverage for a new failure. For design work, walk through a counterexample. Record who accepts unfinished work. The current DRI stays responsible until acceptance, even when areas rotate.
+
+### Proposed two-week team pilot
+
+Start when all four contributors agree on availability, one weekly outcome and a coordinator for the trial. Keep the [MVP choice](ROADMAP.md#agree-on-the-next-product-outcome) separate. Use T-shaped learning. Each person goes deep on one recurring problem and practices tracing, testing and changing work in other areas. Choose tasks from real dependencies. Two pairs can work on two problems when there are fewer than four independent tasks.
+
+For example, when desktop, domain, request handling and storage are all in scope, start with one contributor per area. On Wednesday each person takes the next area in that list, with storage moving to desktop. In later weeks return to a specialty for one block and rotate the other. Do not introduce a server just to fill a slot.
+
+| When | Work together | Result |
+|---|---|---|
+| Monday at 10:00, 30–60 minutes | Choose one user scenario or design result, success and failure examples, shared interfaces and what to cut. | Assign areas for Monday and Tuesday. Each DRI checks for existing issues before proposing gaps. |
+| Monday and Tuesday | Study a reference, make a prediction and try the smallest implementation or reproduction. | Show a result and record what failed. Raise blockers immediately. |
+| Wednesday at 10:00, 30–60 minutes | Demonstrate results, exchange areas and agree who finishes unresolved issues. | Name the first check for each handoff. Keep a nearly resolved problem with its DRI when continuity matters and reduce their new workload. |
+| Wednesday and Thursday | Reproduce a teammate's result, challenge a condition and extend or integrate the work. | Bring evidence and the hardest unresolved question to Friday. |
+| Friday at 10:00, 60 minutes | Review the demo, resolved issues, open issues and difficult decisions. | Pick one problem worth a shared experiment. |
+
+**Friday after the meeting.** Agree on the same input, constraints and pass/fail criteria. Two pairs independently predict, try a small experiment and report observed results and limits before comparing. Combine useful findings, test the chosen approach and record the decision or next check with one DRI in the issue. If no comparison would help, integrate and use the product together.
+
+For [REL-1](../tutorials/first-linear-issue.md), collect four independent predictions first. One pair can trace retries and the other the stored relationships. Compare both against the same histories. Leave the retry response open until agreed. In week two, rotate partners and apply the handoff to a suitable [M0 exercise](FOUNDATION.md).
+
+After two weeks compare demonstrable outcomes, time spent in meetings, missing handoff information and what each person could explain or change independently. Check who actually made difficult decisions. Keep, change or stop the trial together. Existing learning modes, review and publication rules still apply.
 
 ### Learn the workflow before automating it
 
@@ -59,7 +79,11 @@ Try each unfamiliar Linear action together on authorized work. Let agents draft 
 
 ### Documentation impact
 
-Choose the reader's purpose using the [Diátaxis index](../index.md). Update the affected page in the same change. Link to the owning page instead of copying its instructions. One change rarely needs all four kinds of documentation.
+Before handoff or PR preparation, the owner checks the final diff, including new files and review fixes. Ask whether a reader following the existing instructions would get a different result, miss a constraint or use a stale command.
+
+1. Find the owning page in the [documentation index](../index.md). Check related examples, links and both README languages. If behavior or guidance changed, update affected pages in the same change and PR. Keep plans distinct from shipped behavior.
+2. Check the examples against the implementation or documented procedure and verify links and anchors. List unexecuted checks and any scope or access blocker explicitly.
+3. Record one outcome in the issue or draft and carry it into the PR summary. Give the updated paths and observed checks, or identify the unchanged contract and why the guidance remains accurate. Recheck after edits. A missing required update is an open gap.
 
 | Change | Update when the decision or behavior changes |
 |---|---|
@@ -68,5 +92,8 @@ Choose the reader's purpose using the [Diátaxis index](../index.md). Update the
 | Setup, commands or prerequisites | CONTRIBUTING and affected configuration |
 | Agent behavior or delivery process | AGENTS for shared instructions, WORKFLOW for procedure |
 | Milestone scope or module boundaries | ROADMAP and affected contracts |
+| API input, failure response, permissions or storage guarantees | Owning reference, affected callers' examples and tutorials |
 
-Check links and examples before handoff. If no document changes, record why in the issue or change summary. Keep personal study notes optional. When a consequential decision spans issues, preserve the context, alternatives, consequences and evidence in a versioned decision record linked from the relevant guide.
+For example, a new setup command requires updating CONTRIBUTING and any copied commands. A private helper rename with identical inputs, outputs and failure behavior needs no documentation edit if no guide names it. Check for references before making that claim.
+
+**Where records live.** Keep attempts and handoffs in Linear, the diff and verification in the PR, and current behavior in the repository guides. For consequential decisions spanning issues, link a versioned decision record with alternatives, consequences and evidence. Keep raw agent chats and personal reflections private and optional. Share only sanitized, verified findings that another contributor needs. Personal notes are never a PR prerequisite.

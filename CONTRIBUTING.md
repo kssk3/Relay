@@ -1,6 +1,6 @@
 # Join Relay
 
-Three contributors with different professional backgrounds rotate implementation, learning and product validation. Basic Git and coding knowledge is assumed. Linear experience is optional. Start with [why Relay exists](GOAL.md), the [agent guide](AGENTS.md) and the [workflow](docs/project/WORKFLOW.md). The [roadmap](docs/project/ROADMAP.md) describes planned capabilities.
+Contributors with different professional backgrounds rotate implementation, learning and product validation. Basic Git and coding knowledge is assumed. Linear experience is optional. Start with [why Relay exists](GOAL.md), the [agent guide](AGENTS.md) and the [workflow](docs/project/WORKFLOW.md). The [roadmap](docs/project/ROADMAP.md) describes planned capabilities.
 
 ## Start with your agent
 
@@ -10,7 +10,15 @@ In a fresh session at the repository root, paste the following.
 Read AGENTS.md and docs/how-to/agent-onboarding.md. Run the read-only onboarding in Korean.
 ```
 
-Compare the three reports at the same revision. Follow the [documentation index](docs/index.md) to choose a tutorial, task guide, reference or explanation.
+Compare all four reports at the same revision. Follow the [documentation index](docs/index.md) to choose a tutorial, task guide, reference or explanation.
+
+If your tool does not load repository instructions automatically, start each change with this prompt.
+
+```text
+Read AGENTS.md and follow its links for this issue. Before handoff or PR preparation, apply docs/project/WORKFLOW.md under Documentation impact to the final diff. Report affected pages and checks or explain why the guidance remains accurate. Do not publish.
+```
+
+The [documentation impact check](docs/project/WORKFLOW.md#documentation-impact) works from the checkout without personal notes. Repeat it after review edits.
 
 ## First checkout
 

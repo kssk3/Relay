@@ -8,7 +8,7 @@ These are proposed delivery boundaries. M0 and M1 retain the existing type model
 
 | Phase | Outcome | Evidence to collect |
 |---|---|---|
-| 0 | Three-person onboarding, M0 domain modeling and M1 module boundaries | Compare independent REL-1 predictions. Reject invalid states and swap a storage adapter without changing a use case. |
+| 0 | Team onboarding, M0 domain modeling and M1 module boundaries | Compare independent REL-1 predictions. Reject invalid states and swap a storage adapter without changing a use case. |
 | 1 | First desktop release | Capture privately with a shortcut, restart and retrieve the same Todo without a server. |
 | 2 | Account and sync | Edit, complete and reload an item. Exercise conflicts, access denial, middleware and SQL. |
 | 3 | Personal capture MVP | With desktop closed, capture through an authorized remote MCP client. Reopen desktop and find one item even after a retry. |
@@ -18,6 +18,19 @@ These are proposed delivery boundaries. M0 and M1 retain the existing type model
 | 7 | Operations and validation | Exercise Nginx, Docker, CI, sessions, isolation, query plans and recovery. Evaluate encrypted content and device loss. Compare real workflows with a measured baseline. |
 
 Phases 1–3 build toward personal capture anywhere. Team delivery follows that milestone. Test security and collect individual AX evidence throughout. A browser client, native mobile app and custom personal assistant are outside the first MVP. The [capture reference](../reference/capture.md) describes targets rather than shipped interfaces.
+
+## Agree on the next product outcome
+
+The first desktop release is the starting point. The team still needs to reconcile two uses of “MVP” before changing the sequence. The [two-week pilot](WORKFLOW.md#proposed-two-week-team-pilot) can test how we work together while that choice remains open.
+
+| Candidate after local capture | One outcome to measure | Scope tradeoff |
+|---|---|---|
+| Personal capture first, as proposed above | Count how many remote capture attempts leave exactly one Todo after retry and desktop restart, out of all scenarios tried. | Account access and sync come first. Team submission waits. |
+| Team requests first, as described in the original Linear MVP brief | Count how many requesters can submit selected fields and find the answer or linked Issue status without help, out of all participants. Use a separate authorized reviewer. | Defer remote MCP and revisit the order of phases 2–4. Keep identity and access checks for shared work. |
+
+For either choice, agree on the user, task, target date, success threshold and first feature to drop if time runs short. For the first desktop release, for example, defer visual polish before cutting local recovery. Preserve privacy, access checks, retry guarantees and hands-on learning wherever applicable.
+
+Record the agreed scope and tradeoff once, link the decision here and reconcile the corresponding Linear milestone before starting changed work. Keep dates and measured results in Linear. Selecting a pilot does not select an MVP.
 
 ## Architecture direction
 
